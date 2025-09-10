@@ -1,12 +1,12 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, Suspense } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 
 /**
  * Adds / removes kiosk class on <body> if ?kiosk=1 present or localStorage.kioskMode === "1".
  * Provides a simple API to persist kiosk mode between reloads.
  */
-export function KioskInitializer() {
+function KioskLogic() {
   const params = useSearchParams();
   const pathname = usePathname();
   useEffect(() => {
@@ -62,4 +62,12 @@ export function KioskInitializer() {
     return () => window.removeEventListener('keydown', handler);
   }, []);
   return null;
+}
+
+export function KioskInitializer() {
+  return (
+    <Suspense fallback={null}>
+      <KioskLogic />
+    </Suspense>
+  );
 }
