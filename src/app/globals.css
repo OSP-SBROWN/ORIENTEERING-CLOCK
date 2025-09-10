@@ -5,12 +5,6 @@
   --foreground: #171717;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
 
 @media (prefers-color-scheme: dark) {
   :root {
@@ -23,4 +17,104 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
 }
+/* Card styling (avoid Tailwind @apply to keep CSS parser happy) */
+.card {
+  border: 1px solid rgba(0,0,0,0.1);
+  background: rgba(255,255,255,0.85);
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+  backdrop-filter: blur(6px);
+  transition: box-shadow 0.2s ease, transform 0.15s ease;
+}
+.card:hover { box-shadow: 0 4px 14px -2px rgba(0,0,0,0.25); }
+.card:active { transform: translateY(2px); }
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: radial-gradient(circle at 30% 30%, #1d2733, #050608 70%) fixed;
+  }
+  .card { 
+    background: rgba(15,17,19,0.7);
+    border-color: rgba(255,255,255,0.1);
+  }
+}
+
+/* Large timer typography */
+.timer-text { font-family: var(--font-geist-mono, monospace); font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1; letter-spacing: -0.01em; }
+
+/* Big control buttons */
+.big-btn { 
+  flex: 1 1 0; 
+  font-size: clamp(1rem, 2.2vw, 1.5rem); 
+  font-weight: 600; 
+  padding: 1.75rem 1rem; 
+  border-radius: 14px; 
+  color: #fff; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.15s ease, filter 0.2s ease;
+}
+.big-btn:disabled { filter: grayscale(0.6) brightness(0.7); cursor: not-allowed; }
+.big-btn:active:not(:disabled) { transform: scale(0.97); }
+
+.btn-start { background: linear-gradient(135deg,#0f8a2a,#14b84a); box-shadow: 0 4px 18px -4px rgba(6,129,39,0.55); }
+.btn-stop { background: linear-gradient(135deg,#b80f25,#ff1e37); box-shadow: 0 4px 18px -4px rgba(187,14,39,0.55); }
+.btn-start:hover:not(:disabled) { filter: brightness(1.08); }
+.btn-stop:hover:not(:disabled) { filter: brightness(1.08); }
+
+@media (prefers-color-scheme: dark) {
+  .btn-start { background: linear-gradient(135deg,#0d7a24,#21c457); }
+  .btn-stop { background: linear-gradient(135deg,#9d0e23,#ff3046); }
+}
+
+/* Layout tweaks */
+.full-height-area { min-height: calc(100vh - 4rem); }
+
+/* Scoreboard styling */
+.scoreboard-wrapper { width:100%; height:calc(100vh - 8rem); display:flex; flex-direction:column; }
+.scoreboard-table { width:100%; border-collapse:separate; border-spacing:0 6px; }
+.scoreboard-table thead th { font-size:0.75rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; opacity:.75; padding:4px 10px; }
+.scoreboard-row { position:relative; transition:background .25s ease, transform .25s ease; }
+.scoreboard-row td { padding:10px 14px; font-size:clamp(0.9rem,1.2vw,1.3rem); font-weight:600; }
+.scoreboard-rank { font-weight:700; font-size:clamp(1rem,1.6vw,1.9rem); text-align:right; font-variant-numeric:tabular-nums; }
+.scoreboard-team { font-weight:700; letter-spacing:-0.02em; }
+.scoreboard-time { font-family:var(--font-geist-mono, monospace); font-variant-numeric:tabular-nums; font-size:clamp(1rem,1.8vw,2.2rem); font-weight:600; }
+.scoreboard-status { font-size:clamp(0.55rem,0.7vw,0.75rem); letter-spacing:0.15em; text-transform:uppercase; font-weight:600; opacity:.7; }
+.scoreboard-row:hover { background:rgba(255,255,255,0.05); }
+.scoreboard-top1 { background:linear-gradient(90deg,#ffd70022,#ffd70005); }
+.scoreboard-top2 { background:linear-gradient(90deg,#c0c0c022,#c0c0c005); }
+.scoreboard-top3 { background:linear-gradient(90deg,#cd7f3222,#cd7f3205); }
+@media (prefers-color-scheme: light) {
+  .scoreboard-row:hover { background:rgba(0,0,0,0.06); }
+  .scoreboard-top1 { background:linear-gradient(90deg,#ffe066,#fffbe6); }
+  .scoreboard-top2 { background:linear-gradient(90deg,#d9d9d9,#ffffff); }
+  .scoreboard-top3 { background:linear-gradient(90deg,#f0b272,#fff2e6); }
+}
+
+/* Display mode scaling */
+.scoreboard-display .scoreboard-row td { padding:14px 20px; }
+.scoreboard-display .scoreboard-rank { font-size:clamp(1.4rem,2.6vw,3.2rem); }
+.scoreboard-display .scoreboard-team { font-size:clamp(1.1rem,2vw,2.4rem); }
+.scoreboard-display .scoreboard-time { font-size:clamp(1.4rem,3vw,3.4rem); }
+.scoreboard-display .scoreboard-status { font-size:clamp(0.6rem,0.9vw,0.95rem); }
+
+/* Kiosk / external display mode */
+body.kiosk header { display:none !important; }
+body.kiosk main { padding:0 !important; }
+body.kiosk .scoreboard-wrapper { height:100vh; }
+body.kiosk { cursor:none; }
+body.kiosk:active { cursor:default; }
+
+/* Kiosk exit button (hidden unless kiosk) */
+.kiosk-exit-btn { position:fixed; top:10px; left:10px; z-index:1000; background:rgba(0,0,0,0.55); color:#fff; border:1px solid rgba(255,255,255,0.25); padding:6px 10px; font-size:11px; line-height:1; font-weight:600; border-radius:6px; text-transform:uppercase; letter-spacing:0.08em; cursor:pointer; backdrop-filter:blur(6px); display:none; }
+.kiosk-exit-btn:hover { background:rgba(0,0,0,0.75); }
+body.kiosk .kiosk-exit-btn { display:inline-flex; align-items:center; gap:4px; }
+@media (prefers-color-scheme: light) { .kiosk-exit-btn { background:rgba(255,255,255,0.7); color:#000; border-color:rgba(0,0,0,0.25);} .kiosk-exit-btn:hover { background:rgba(255,255,255,0.85);} }

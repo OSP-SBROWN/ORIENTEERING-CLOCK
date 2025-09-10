@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { RaceProvider } from "../lib/raceStore";
+import { Nav } from "../components/Nav";
+import { KioskInitializer } from "../components/KioskInitializer";
+import React from "react";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,10 +28,24 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+  <body className={`${geistSans.variable} ${geistMono.variable} antialiased`} suppressHydrationWarning>        
+        <RaceProvider>
+          <button
+            type="button"
+            onClick={() => { document.body.classList.remove('kiosk'); localStorage.removeItem('kioskMode'); }}
+            className="kiosk-exit-btn"
+            title="Exit Kiosk Mode"
+          >Exit</button>
+          <div className="flex flex-col min-h-screen w-full">
+            <KioskInitializer />
+            <header className="w-full p-3 border-b border-black/10 dark:border-white/10 bg-white/70 dark:bg-black/40 backdrop-blur-md sticky top-0 z-20">
+              <div className="flex items-center gap-4 overflow-x-auto">
+                <Nav />
+              </div>
+            </header>
+            <main className="flex-1 w-full px-4 sm:px-6 py-4">{children}</main>
+          </div>
+        </RaceProvider>
       </body>
     </html>
   );
