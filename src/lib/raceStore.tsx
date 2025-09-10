@@ -65,7 +65,7 @@ export const RaceProvider: React.FC<{ children: React.ReactNode }> = ({ children
   // Persist with debounce
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (saveRef.current) clearTimeout(saveRef.current as any);
+    if (saveRef.current) clearTimeout(saveRef.current);
     saveRef.current = setTimeout(() => {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
       // Broadcast to other tabs if this change originated locally
